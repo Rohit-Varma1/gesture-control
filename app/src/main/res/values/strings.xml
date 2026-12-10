@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Gesture Control</string>
+    <string name="accessibility_service_label">Gesture Control edge handles</string>
+    <string name="dock_wallpaper_label">Dock background</string>
+    <string name="dock_wallpaper_description">Your Home photo with a background behind the dock, from Gesture Control</string>
+    <string name="accessibility_service_summary">Configurable edge gestures and an optional three-finger screenshot</string>
+    <string name="accessibility_service_description">Shows up to four configurable handles on the left and right edges, performs only the actions you assign, and can replay ordinary taps inside a handle to the control underneath. For app edge compatibility profiles, it checks only the foreground app package name. If you enable a Shiiki-powered screen gesture, Shiiki processes only live finger timing and movement; coordinates are not stored. Screen content is read only while the Morph cursor is open, to find the outline of the button under it; nothing is stored or sent.</string>
+    <string name="gesture_handle_description">%1$s edge gesture handle. Swipe inward, diagonally up, or diagonally down. Stay beyond the long upgrade distance until the vibration to lock a long gesture.</string>
+</resources>

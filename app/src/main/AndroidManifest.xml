@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.MANAGE_MEDIA" tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Settings → Backup → Scan a QR code only. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" />
+    <!-- Dock background gives Home its photo back when it is turned off. -->
+    <uses-permission android:name="android.permission.SET_WALLPAPER" />
+    <uses-permission android:name="android.permission.REORDER_TASKS" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Quick Controls' Record tile on Oppo phones (Android's screen capture). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <!-- Widget hosts declare this protected permission, then obtain per-widget user approval. -->
+    <uses-permission
+        android:name="android.permission.BIND_APPWIDGET"
+        tools:ignore="ProtectedPermissions" />
+
+    <permission
+        android:name="com.rohitvarma.gesturecontrol.permission.SHOW_VISUAL_RECENTS"
+        android:protectionLevel="signature" />
+
+    <queries>
+        <package android:name="com.android.systemui" />
+        <!-- Apps the Updates page checks (the website's apps.json). A new app with an update
+             feed needs its package here too, or it shows as "not on this phone". -->
+        <package android:name="com.rohitvarma.alarmy" />
+        <package android:name="com.rohitvarma.clipboard" />
+        <package android:name="com.rohitvarma.glassyhealth" />
+        <package android:name="com.rohitvarma.refresh" />
+        <package android:name="com.rohitvarma.rohitnews" />
+        <package android:name="com.rohitvarma.statusbardate" />
+        <package android:name="com.rohitvarma.wallmuse" />
+        <package android:name="com.rohitvarma.finder" />
+        <package android:name="com.rohitvarma.redditintentinspector" />
+        <package android:name="com.rohitvarma.glassywidgets" />
+        <package android:name="com.rohitvarma.foldbridge.control" />
+        <package android:name="app.lovethisbt.monitor" />
+        <package android:name="com.rohitvarma.microgesture" />
+        <package android:name="com.rohitvarma.audiorouter" />
+        <package android:name="com.rohit.effectswallpaper" />
+        <!-- Audio Steps answers the Volume panel action with its own panel (GestureOverlayService.showVolumePanel). -->
+        <package android:name="com.rohitvarma.audiosteps" />
+        <!-- The VPN apps Quick Controls' Tailscale and AdGuard tiles switch. -->
+        <package android:name="com.tailscale.ipn" />
+        <package android:name="com.adguard.android" />
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <!-- Apps with an Accessibility service: the recovery job keeps Rohit's other apps'
+             services connected (CompanionAccessibility). -->
+        <intent>
+            <action android:name="android.accessibilityservice.AccessibilityService" />
+        </intent>
+        <!-- The home screen app. Without this Android hides the Pixel Launcher (it has no
+             LAUNCHER activity), and the home screen resolves to Settings' FallbackHome, so
+             Android's Settings app was treated as the home screen. -->
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.HOME" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.CREATE_SHORTCUT" />
+        </intent>
+        <!-- Icon packs (Nova/ADW format) for Quick Apps. -->
+        <intent>
+            <action android:name="org.adw.launcher.THEMES" />
+        </intent>
+        <intent>
+            <action android:name="com.novalauncher.THEME" />
+        </intent>
+        <intent>
+            <action android:name="com.teslacoilsw.launcher.THEME" />
+        </intent>
+        <intent>
+            <action android:name="com.gau.go.launcherex.theme" />
+        </intent>
+        <intent>
+            <action android:name="com.anddoes.launcher.THEME" />
+        </intent>
+        <intent>
+            <action android:name="com.fede.launcher.THEME_ICONPACK" />
+        </intent>
+        <intent>
+            <action android:name="com.dlto.atom.launcher.THEME" />
+        </intent>
+        <intent>
+            <action android:name="ch.deletescape.lawnchair.ICONPACK" />
+        </intent>
+        <intent>
+            <action android:name="com.lge.launcher2.THEME" />
+        </intent>
+        <intent>
+            <action android:name="com.sonymobile.home.ICON_PACK" />
+        </intent>
+        <intent>
+            <action android:name="ginlemon.smartlauncher.THEMES" />
+        </intent>
+        <intent>
+            <action android:name="com.motorola.launcher.ICONPACK" />
+        </intent>
+        <intent>
+            <action android:name="com.phonemetra.turbo.launcher.icons.ACTION_PICK_ICON" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.GestureControl"
+        android:usesCleartextTraffic="${usesCleartextTraffic}"
+        tools:targetApi="s">
+
+        <!-- Lets frame and CPU profiling reach the app although its phone builds are not debuggable. -->
+        <profileable android:shell="true" />
+
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="${applicationId}.shizuku"
+            android:enabled="true"
+            android:exported="true"
+            android:multiprocess="false"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- gesturecontrol://updates: the release ping's tap and the helper's reopen after a self-update. -->
+        <activity
+            android:name=".UpdatesLinkActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="gesturecontrol" android:host="updates" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".ScreenCaptureConsentActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:noHistory="false"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <service
+            android:name=".ScreenRecordService"
+            android:exported="false"
+            android:foregroundServiceType="mediaProjection" />
+
+        <activity
+            android:name=".ScreenshotDeleteActivity"
+            android:taskAffinity=""
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:theme="@style/Theme.GestureControl.ScreenshotDelete" />
+
+        <activity
+            android:name=".BrightnessPanelActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:finishOnTaskLaunch="true"
+            android:taskAffinity="${applicationId}.control_panel"
+            android:theme="@style/Theme.GestureControl.BrightnessPanel" />
+
+        <!-- Play services fetches ML Kit's QR model at install, so the first scan doesn't wait. -->
+        <meta-data
+            android:name="com.google.mlkit.vision.DEPENDENCIES"
+            android:value="barcode" />
+
+        <activity
+            android:name=".SettingsQrActivity"
+            android:exported="false"
+            android:theme="@style/Theme.GestureControl" />
+
+        <!-- Opened from Quick Apps over another app: their own task, so closing them returns
+             to that app, not to Gesture Control's settings. -->
+        <activity
+            android:name=".QuickAppPickerActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Theme.GestureControl" />
+
+        <activity
+            android:name=".QuickShortcutCreatorActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Theme.GestureControl" />
+
+        <activity
+            android:name=".LegacyShortcutCreatorActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Theme.GestureControl" />
+
+        <!-- Its own task, like Quick Apps' editors, so closing it returns to the app the
+             Widgets panel was opened over, not to Gesture Control's settings. -->
+        <activity
+            android:name=".WidgetPickerActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Theme.GestureControl" />
+
+        <activity
+            android:name=".WidgetSettingsLauncherActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Theme.GestureControl.Invisible" />
+
+        <!-- Dock background's Home wallpaper; enabled only while the feature is on, so it stays
+             out of the phone's wallpaper picker otherwise. -->
+        <!-- The watch helper says where it is after its debugging port changes (Watch tile). -->
+        <service
+            android:name=".WatchAddressListener"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.google.android.gms.wearable.MESSAGE_RECEIVED" />
+                <data
+                    android:scheme="wear"
+                    android:host="*"
+                    android:path="/gc/watch-debug/address" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".DockWallpaperService"
+            android:enabled="false"
+            android:exported="true"
+            android:label="@string/dock_wallpaper_label"
+            android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.service.wallpaper"
+                android:resource="@xml/dock_wallpaper" />
+        </service>
+
+        <service
+            android:name=".GestureOverlayService"
+            android:description="@string/accessibility_service_description"
+            android:exported="true"
+            android:label="@string/accessibility_service_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
+
+        <service
+            android:name=".AccessibilityRecoveryJobService"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <receiver
+            android:name=".AppUpdateActionReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".WatchTrustReceiver"
+            android:exported="false" />
+
+        <service
+            android:name=".AppUpdateJobService"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <receiver
+            android:name=".AccessibilityRecoveryBootReceiver"
+            android:enabled="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".ExternalVisualRecentsReceiver"
+            android:exported="true"
+            android:permission="com.rohitvarma.gesturecontrol.permission.SHOW_VISUAL_RECENTS">
+            <intent-filter>
+                <action android:name="com.rohitvarma.gesturecontrol.action.SHOW_VISUAL_RECENTS" />
+            </intent-filter>
+        </receiver>
+    </application>
+
+</manifest>

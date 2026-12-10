@@ -1,0 +1,13 @@
+.gradle/
+.idea/
+local.properties
+**/build/
+captures/
+*.iml
+.DS_Store
+.wrangler/
+*.keystore
+*.jks
+
+# Kotlin compiler session files
+.kotlin/

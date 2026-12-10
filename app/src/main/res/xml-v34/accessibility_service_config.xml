@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Window metadata is needed for isolated status-bar screenshots and the keyboard-edge
+     prototype. Retrieval is enabled for Pixels or while that prototype is active on other
+     devices. The screenshot-delete prototype reads only the SystemUI screenshot window nodes. -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged|typeWindowsChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:canPerformGestures="true"
+    android:canTakeScreenshot="true"
+    android:canRetrieveWindowContent="true"
+    android:description="@string/accessibility_service_description"
+    android:notificationTimeout="100"
+    android:settingsActivity="com.rohitvarma.gesturecontrol.MainActivity"
+    android:summary="@string/accessibility_service_summary" />

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Empty: the Bluetooth connection finding is fixed. New lint errors still fail the build. -->
+<issues format="6" by="lint 9.3.0">
+</issues>

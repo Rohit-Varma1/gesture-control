@@ -1,0 +1,15 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application
+        android:allowBackup="false"
+        android:label="Tap delivery probe"
+        android:theme="@android:style/Theme.Material.NoActionBar">
+        <activity
+            android:name=".TapProbeActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+    </application>
+    <instrumentation
+        android:name=".TapProbeInstrumentation"
+        android:targetPackage="com.rohitvarma.gesturecontrol.tapprobe"
+        android:label="Local receiver-side tap test" />
+</manifest>

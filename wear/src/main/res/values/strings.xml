@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Gesture Control</string>
+    <string name="pairing_reader_description">When your phone asks to pair the Mac again, opens Wireless debugging, Pair new device, and sends the code shown to your phone. It does nothing else and only for 3 minutes after the phone asks.</string>
+</resources>
